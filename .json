@@ -1,0 +1,10 @@
+{
+    "roll no":1,
+    "name":"chandana",
+    "isPlaced":true,
+    "Company":{
+        "name":"amazon",
+        "ctc":24
+    },
+    "skills":["python","m.l","ai"]
+}

@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON Learning Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5fa;
+    color: #26334a;
+    padding: 25px;
+}
+
+header {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+header h1 {
+    font-size: 32px;
+    color: #243b68;
+}
+
+header p {
+    color: #718096;
+    margin-top: 10px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+nav a {
+    text-decoration: none;
+    padding: 17px 30px;
+    background: white;
+    color: #315b9b;
+    border-radius: 12px;
+    font-weight: bold;
+    box-shadow: 0 3px 12px #dce1ed;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #315b9b;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Sections */
+
+section {
+    background: white;
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px #dfe3ed;
+    scroll-margin-top: 20px;
+}
+
+section h2 {
+    color: #315b9b;
+    margin-bottom: 20px;
+}
+
+section h3 {
+    color: #344d76;
+    margin-bottom: 12px;
+}
+
+.card {
+    background: #f7f9fd;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 15px 0;
+}
+
+p, li {
+    line-height: 1.7;
+    color: #536176;
+}
+
+ul {
+    padding-left: 22px;
+}
+
+pre {
+    background: #172338;
+    color: #bce7cf;
+    padding: 18px;
+    border-radius: 9px;
+    overflow-x: auto;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+.tag {
+    display: inline-block;
+    background: #e3edff;
+    color: #315b9b;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.data-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.data-box {
+    background: #edf3ff;
+    padding: 15px;
+    border-radius: 9px;
+}
+
+.data-box strong {
+    display: block;
+    color: #315b9b;
+    margin-bottom: 6px;
+}
+
+.flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.flow-box {
+    background: #eaf1ff;
+    border: 2px solid #a8c2ef;
+    padding: 17px;
+    border-radius: 10px;
+    text-align: center;
+    flex: 1;
+    min-width: 170px;
+}
+
+.flow-box.green {
+    background: #e8f8ed;
+    border-color: #91d3a5;
+}
+
+.flow-box h3 {
+    margin-bottom: 8px;
+}
+
+.arrow {
+    font-size: 27px;
+    color: #526b91;
+}
+
+.note {
+    background: #fff5d9;
+    padding: 15px;
+    border-radius: 9px;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 15px;
+    color: #315b9b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8290a4;
+}
+
+@media(max-width: 650px) {
+    body {
+        padding: 12px;
+    }
+
+    .grid, .data-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .flow {
+        flex-direction: column;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+
+    nav a {
+        padding: 13px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>JSON Learning Dashboard</h1>
+    <p>Understand JSON through concepts, examples and visual workflows.</p>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#theory">📘 Theory</a>
+    <a href="#jsonfile">📄 .JSON File</a>
+    <a href="#operations">⚙️ Operations</a>
+</nav>
+
+
+<!-- SECTION 1: THEORY -->
+
+<section id="theory">
+
+<h2>01. JSON Theory</h2>
+
+<div class="card">
+    <span class="tag">Introduction</span>
+    <h3>What is JSON?</h3>
+    <p>
+        JSON stands for JavaScript Object Notation.
+        It is a lightweight data interchange format used
+        to store and exchange data between applications.
+    </p>
+    <ul>
+        <li>Uses key-value pairs.</li>
+        <li>Easy for humans to read and machines to process.</li>
+        <li>Language-independent data format.</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>JSON Data Types</h3>
+    <div class="data-grid">
+        <div class="data-box"><strong>String</strong>"Chandana"</div>
+        <div class="data-box"><strong>Number</strong>24</div>
+        <div class="data-box"><strong>Boolean</strong>true / false</div>
+        <div class="data-box"><strong>Array</strong>["AI", "ML"]</div>
+        <div class="data-box"><strong>Object</strong>{"name":"ABC"}</div>
+        <div class="data-box"><strong>Null</strong>null</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Nested JSON</h3>
+    <p>An object placed inside another JSON object is called nested JSON.</p>
+    <pre>
+{
+    "student": {
+        "name": "Chandana",
+        "company": {
+            "name": "Amazon",
+            "ctc": 24
+        }
+    }
+}
+    </pre>
+</div>
+
+<div class="card">
+    <h3>JSON vs XML</h3>
+    <p><b>JSON:</b> JavaScript Object Notation</p>
+    <p><b>XML:</b> Extensible Markup Language</p>
+
+    <div class="grid">
+        <div class="data-box">
+            <strong>JSON</strong>
+            <pre>
+{
+  "name": "Chandana"
+}
+            </pre>
+            <ul>
+                <li>Key-value structure</li>
+                <li>Lightweight</li>
+                <li>Less verbose</li>
+            </ul>
+        </div>
+
+        <div class="data-box">
+            <strong>XML</strong>
+            <pre>
+<student>
+  <name>Chandana</name>
+</student>
+            </pre>
+            <ul>
+                <li>Tag-based structure</li>
+                <li>More verbose</li>
+                <li>Supports attributes</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>JSON vs Python Dictionary</h3>
+    <ul>
+        <li>Both store data in key-value pairs.</li>
+        <li>JSON keys must be strings.</li>
+        <li>Python dictionary keys can have different hashable types.</li>
+        <li>JSON uses true, false and null.</li>
+        <li>Python uses True, False and None.</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>JSON in APIs</h3>
+    <p>APIs use JSON to exchange data between clients and servers.</p>
+    <div class="flow">
+        <div class="flow-box">Client</div>
+        <div class="arrow">→</div>
+        <div class="flow-box">API / Server</div>
+        <div class="arrow">→</div>
+        <div class="flow-box green">JSON Response</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>JSON in LLMs</h3>
+    <p>LLMs can generate structured JSON outputs instead of ordinary text.</p>
+    <pre>
+{
+    "student": "Chandana",
+    "result": "Pass",
+    "marks": 95
+}
+    </pre>
+    <ul>
+        <li>Structured outputs</li>
+        <li>AI agent communication</li>
+        <li>Tool calling and function arguments</li>
+    </ul>
+</div>
+
+<a class="back" href="#">↑ Back to top</a>
+
+</section>
+
+
+<!-- SECTION 2: JSON FILE -->
+
+<section id="jsonfile">
+
+<h2>02. My JSON File</h2>
+
+<p>This is the student information from your original .json file.</p>
+
+<div class="card">
+    <span class="tag">Original JSON Data</span>
+
+    <pre>
+{
+    "roll no": 1,
+    "name": "chandana",
+    "isPlaced": true,
+    "Company": {
+        "name": "amazon",
+        "ctc": 24
+    },
+    "skills": [
+        "python",
+        "m.l",
+        "ai"
+    ]
+}
+    </pre>
+</div>
+
+<h3>Understanding the Student Data</h3>
+
+<div class="data-grid">
+    <div class="data-box">
+        <strong>Roll Number</strong>
+        1
+    </div>
+
+    <div class="data-box">
+        <strong>Name</strong>
+        Chandana
+    </div>
+
+    <div class="data-box">
+        <strong>Placement Status</strong>
+        true
+    </div>
+
+    <div class="data-box">
+        <strong>Company</strong>
+        Amazon
+    </div>
+
+    <div class="data-box">
+        <strong>CTC</strong>
+        24
+    </div>
+
+    <div class="data-box">
+        <strong>Skills</strong>
+        Python, ML, AI
+    </div>
+</div>
+
+<div class="note">
+    <b>Notice:</b> Company is a nested JSON object,
+    while skills is an array containing multiple values.
+</div>
+
+<a class="back" href="#">↑ Back to top</a>
+
+</section>
+
+
+<!-- SECTION 3: OPERATIONS -->
+
+<section id="operations">
+
+<h2>03. JavaScript Operations</h2>
+
+<p>Two important operations used to convert between
+JavaScript objects and JSON strings.</p>
+
+
+<!-- STRINGIFY -->
+
+<div class="card">
+
+    <span class="tag">Object → String</span>
+    <h3>1. JSON.stringify()</h3>
+
+    <p>Converts a JavaScript object into a JSON string.</p>
+
+    <div class="flow">
+
+        <div class="flow-box">
+            <h3>INPUT</h3>
+            <b>JavaScript Object</b>
+            <pre>
+{
+  name: "Chandana",
+  roll: 1
+}
+            </pre>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="flow-box">
+            <h3>PROCESS</h3>
+            <b>JSON.stringify()</b>
+            <p>Converts object into string format.</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="flow-box green">
+            <h3>OUTPUT</h3>
+            <b>JSON String</b>
+            <pre>
+"{\"name\":\"Chandana\",
+\"roll\":1}"
+            </pre>
+        </div>
+
+    </div>
+
+    <div class="note">
+        <b>Purpose:</b> Used to transmit or store
+        object data as a JSON string.
+    </div>
+
+</div>
+
+
+<!-- PARSE -->
+
+<div class="card">
+
+    <span class="tag">String → Object</span>
+    <h3>2. JSON.parse()</h3>
+
+    <p>Converts a valid JSON string into a JavaScript value.</p>
+
+    <div class="flow">
+
+        <div class="flow-box green">
+            <h3>INPUT</h3>
+            <b>JSON String</b>
+            <pre>
+"{\"name\":\"Chandana\",
+\"roll\":1}"
+            </pre>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="flow-box">
+            <h3>PROCESS</h3>
+            <b>JSON.parse()</b>
+            <p>Reads and converts JSON string.</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="flow-box">
+            <h3>OUTPUT</h3>
+            <b>JavaScript Object</b>
+            <pre>
+{
+  name: "Chandana",
+  roll: 1
+}
+            </pre>
+        </div>
+
+    </div>
+
+    <div class="note">
+        <b>Purpose:</b> Used to read JSON data
+        and convert it into a JavaScript value.
+    </div>
+
+</div>
+
+
+<div class="card">
+    <h3>Quick Comparison</h3>
+
+    <div class="flow">
+        <div class="flow-box">
+            <h3>Stringify</h3>
+            Object → String
+        </div>
+
+        <div class="flow-box green">
+            <h3>Parse</h3>
+            String → Object
+        </div>
+    </div>
+
+    <div class="note">
+        <b>Remember:</b><br>
+        Stringify = Convert into string.<br>
+        Parse = Convert from string.
+    </div>
+</div>
+
+<a class="back" href="#">↑ Back to top</a>
+
+</section>
+
+<footer>
+    JSON Learning Dashboard | Learn • Understand • Practice
+</footer>
+
+</div>
+
+</body>
+</html>
+
